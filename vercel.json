@@ -1,0 +1,43 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.7.4",
+      "memory": 1024,
+      "maxDuration": 60
+    }
+  },
+  "routes": [
+    {
+      "src": "/build/(.*)",
+      "dest": "/public/build/$1"
+    },
+    {
+      "src": "/bundles/(.*)",
+      "dest": "/public/bundles/$1"
+    },
+    {
+      "src": "/favicon/(.*)",
+      "dest": "/public/favicon/$1"
+    },
+    {
+      "src": "/wizard/(.*)",
+      "dest": "/public/wizard/$1"
+    },
+    {
+      "src": "/(favicon\\.(?:ico|svg)|favicon-(?:16x16|32x32)\\.png|robots\\.txt|manifest\\.json|browserconfig\\.xml|apple-touch-icon(?:-precomposed)?\\.png|touch-icon-(?:180x180|192x192|512x512)\\.png)",
+      "dest": "/public/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
+    }
+  ],
+  "buildCommand": "bash vercel-build.sh",
+  "build": {
+    "env": {
+      "APP_ENV": "prod"
+    }
+  }
+}
