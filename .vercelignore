@@ -1,0 +1,32 @@
+# Files and folders that do not need to be uploaded to Vercel.
+# Dependencies (vendor, node_modules) are (re)installed during the build phase.
+
+.git
+.github
+.docker
+node_modules
+
+# Development & CI tooling
+tests
+.php-cs-fixer.dist.php
+.php-cs-fixer.cache
+phpstan.neon
+phpstan.sh
+php-cs-fixer.sh
+phpunit.xml.dist
+.phpunit.result.cache
+.editorconfig
+.codecov.yml
+
+# Runtime data that must never ship and is not writable on Vercel anyway
+var/cache
+var/log
+var/data
+var/sessions
+var/export
+var/invoices
+
+# Local container image build context
+Dockerfile
+.dockerignore
+.dockerhub.secrets

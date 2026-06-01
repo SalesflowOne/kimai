@@ -36,12 +36,46 @@ class Kernel extends BaseKernel
 
     public function getCacheDir(): string
     {
+        $cacheDir = $this->getRuntimeDir('APP_CACHE_DIR');
+        if ($cacheDir !== null) {
+            return $cacheDir . '/' . $this->environment;
+        }
+
+        return $this->getProjectDir() . '/var/cache/' . $this->environment;
+    }
+
+    public function getBuildDir(): string
+    {
+        // The build directory holds read-only artifacts (e.g. the compiled service
+        // container) that are warmed up during deployment. On read-only filesystems,
+        // like serverless platforms, the writable runtime cache is redirected via
+        // APP_CACHE_DIR, while these build artifacts keep living inside the project.
         return $this->getProjectDir() . '/var/cache/' . $this->environment;
     }
 
     public function getLogDir(): string
     {
+        $logDir = $this->getRuntimeDir('APP_LOG_DIR');
+        if ($logDir !== null) {
+            return $logDir;
+        }
+
         return $this->getProjectDir() . '/var/log';
+    }
+
+    /**
+     * Allows redirecting cache and log directories to a writable location
+     * (e.g. /tmp on serverless platforms with a read-only filesystem) without
+     * affecting the default on-disk installation.
+     */
+    private function getRuntimeDir(string $name): ?string
+    {
+        $dir = $_SERVER[$name] ?? $_ENV[$name] ?? null;
+        if (!\is_string($dir) || $dir === '') {
+            return null;
+        }
+
+        return rtrim($dir, '/');
     }
 
     protected function build(ContainerBuilder $container): void
